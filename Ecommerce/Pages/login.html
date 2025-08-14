@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title><!--Webpage Title-->
+    <link rel="stylesheet" href="/CSS/Style.css">
+    <!--internal CSS inside style tag-->
+    <style>
+        .login-form {
+            background: #fff;
+            margin-top: 100px;
+            margin-left: 500px;
+            margin-bottom: 200px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            
+        }
+        .login-form h2 {
+            margin-bottom: 20px;
+        }
+        .login-form .form-group {
+            margin-bottom: 15px;
+        }
+        .login-form .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .login-form .form-group input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .login-form .form-group .error {
+            color: red;
+            font-size: 0.9em;
+            display: none;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .login-form button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner"> <!--start of navigation bar-->
+        <div class="navbar">
+            <img src="../Images/ing_logo .svg" class="ing_logo">
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="products.html">PRODUCTS</a></li>
+                <li><a href="aboutus.html">ABOUT US</a></li>
+                <li><a href="Blog.html">BLOG</a></li>
+                <li><a href="research.html">Research</a></li>
+            </ul>
+            <ul>
+                <input type="text" placeholder="SEARCH.." style="width: 175px; line-height: 25px;"></li>
+                <button class=".button">Search</button></li>
+
+            </ul>
+            <ul>
+                <a class="login" href="LOGIN.html">LOGIN</a>
+            </ul>
+        </div>
+    </div>
+    <div class="login-form"> <!--start of login Form-->
+        <h2>Login</h2>
+        <form id="loginForm" onsubmit="return validateForm()"> <!--Form actual Part Starting as submit is clicked valitateForm JS is called-->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+                <div class="error" id="usernameError">Username is required.</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required minlength="6">
+                <div class="error" id="passwordError">Password must be at least 6 characters long.</div>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    <footer> <!--start of footer-->
+        <div class="banner">
+            <h3 style="color: white ; padding-top: 20px;">QUICK ACCESS</h3>
+            <div class="navbar">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                </ul>
+                <ul>
+                    <li><a href="/Pages/products.html">PRODUCTS</a></li>
+                </ul>
+                <ul>
+                    <li><a href="/Pages/aboutus.html">ABOUT US</a></li>
+                </ul>
+                <ul>
+                    <li><a href="Pages/Blog.html">BLOG</a></li>
+                </ul>
+            </div>
+            <p class=".colors">&copy; 2024 My E-commerce Website. All rights reserved.</p>
+        </div>
+    </footer>
+<!--start of Script for form validation-->
+    <script>
+        function validateForm() {
+            let isValid = true;
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const usernameError = document.getElementById('usernameError');
+            const passwordError = document.getElementById('passwordError');
+
+            if (username === '') {
+                alert("No User Name Found");
+                isValid = false;
+            } else {
+                usernameError.style.display = 'none';
+            }
+
+            if (password.length < 6) {
+                alert("Password length less than 6 character");
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+            }
+
+            return isValid;
+        }
+    </script>
+    
+</body>
+</html>
